@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CashVantage is a premium cashback affiliate platform to generate loing links, discover deals, track profit rates, and claim cashback.">
+    <meta name="theme-color" content="#2563EB" id="themeColorMeta">
+    <meta property="og:title" content="CashVantage | Premium Cashback Platform">
+    <meta property="og:description" content="Generate cashback affiliate links, browse deals, and claim rewards from one modern platform.">
+    <meta property="og:type" content="website">
+    <title>CashVantage | Premium Cashback Affiliate Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function () {
+            var savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem("cashvantage-theme");
+            } catch (error) {}
+            var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = savedTheme || (systemDark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-slate-900 antialiased">
+    <nav class="glass-nav sticky top-0 z-50 mx-3 mt-3 rounded-full px-4 py-3 sm:mx-4 sm:px-6">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+            <a href="index.html" class="flex min-w-0 items-center gap-3">
+                <img src="logo.png" alt="CashVantage" class="h-9 w-auto shrink-0 object-contain sm:h-11">
+                <span class="hidden truncate text-xl font-black tracking-tight text-slate-900 sm:inline md:text-2xl">Cash<span class="text-blue-600">Vantage</span></span>
+            </a>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle__text">Dark</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14">
+        <section class="grid items-stretch gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+            <div class="bento-card hero-card animate-slide-up p-6 sm:p-10 lg:p-12">
+                <span class="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-blue-700">Premium Cashback Links</span>
+                <h1 class="mt-6 max-w-3xl text-4xl font-black tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">Shop smarter. Share faster. Earn cashback.</h1>
+                <p class="mt-5 max-w-xl text-base font-medium leading-8 text-slate-600 sm:text-lg">Create affiliate-powered earning links, discover top deals, and claim cashback from one clean dashboard.</p>
+            </div>
+
+            <section id="generator-section" class="bento-card animate-fade-in p-5 sm:p-7 lg:p-8">
+                <div class="mb-6 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-blue-600">Affiliate Engine</p>
+                        <h2 class="mt-1 text-2xl font-black text-slate-900">Generate earning link</h2>
+                    </div>
+                    <div class="rounded-full bg-slate-900 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-slate-900/10">Live</div>
+                </div>
+                <div id="inputSection" class="flex flex-col gap-4">
+                    <input type="url" id="inputUrl" inputmode="url" autocomplete="url" placeholder="Paste product URL here..." class="input-premium">
+                    <button type="button" onclick="generateAffiliateLink()" class="btn-primary w-full py-5 text-sm">💸 Create Earning Link</button>
+                </div>
+                <div id="outputBox" class="hidden animate-fade-in">
+                    <div class="rounded-3xl border border-blue-100 bg-blue-50 p-5">
+                        <div id="finalLink" class="break-all text-sm font-bold leading-7 text-blue-800"></div>
+                    </div>
+                    <div class="mt-4 grid grid-cols-2 gap-3">
+                        <button type="button" onclick="copyLink()" id="copyBtn" class="btn-primary py-4 text-xs">🚀 Copy & Share</button>
+                        <button type="button" onclick="openDeal()" class="btn-secondary py-4 text-xs">🔗 Open Deal</button>
+                    </div>
+                    <button type="button" onclick="goBack()" class="mt-4 w-full text-[10px] font-extrabold uppercase tracking-widest text-slate-400 transition hover:text-slate-900">🔄 Create Another Link</button>
+                    <p id="msg" class="mt-4 text-center text-[11px] font-extrabold uppercase tracking-widest text-green-600"></p>
+                </div>
+                <a id="claimBox" href="https://docs.google.com/forms/d/e/1FAIpQLSeRNxKRUmIufNFmevUic790P73ctNihCo0-0DTlrpXpYqb8bA/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary claim-green mt-6 block px-8 py-4 text-center text-xs">💸 Claim Cashback Now</a>
+            </section>
+        </section>
+
+        <div class="tab-scroll no-scrollbar mt-8 mb-10 flex gap-2 overflow-x-auto whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 p-1.5">
+            <button id="tabHow it Works" onclick="switchTab('How it works')" class="tab-button tab-active flex-none whitespace-nowrap">How it Works</button>
+            <button id="tabDeals" onclick="switchTab('Deals')" class="tab-button flex-none whitespace-nowrap">Deals</button>
+            <button id="tabRates" onclick="switchTab('Rates')" class="tab-button flex-none whitespace-nowrap">Rates</button>
+            <button id="tabHelp" onclick="switchTab('Help')" class="tab-button flex-none whitespace-nowrap">Help</button>
+        </div>
+
+        <section id="worksView" class="animate-fade-in pb-16">
+            <div class="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+                <div class="bento-card p-6 sm:p-8">
+                    <h3 class="text-3xl font-black text-slate-900">Refer friends. Earn <span class="cashback-text">₹50</span>.</h3>
+                    <p class="mt-3 max-w-xl text-sm font-medium leading-7 text-slate-600">Share your referral link with friends who want cashback on their regular shopping.</p>
+                    <div id="refer-box" class="mt-6 flex flex-col items-stretch gap-3 rounded-3xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center">
+                        <span id="myReferralLink" class="min-w-0 flex-1 truncate text-[11px] font-bold text-slate-500">https://cashvantage.in/?ref=CVREFER</span>
+                        <button type="button" onclick="copyReferral()" class="btn-primary px-5 py-3 text-[10px]">📋 Copy Referral Link</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 lg:grid-cols-1">
+                    <div class="mini-step"><strong>01</strong><span>Generate LINK</span></div>
+                    <div class="mini-step"><strong>02</strong><span>Shop & Track</span></div>
+                    <div class="mini-step"><strong>03</strong><span>Get Cashback</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dealsView" class="hidden grid grid-cols-1 gap-5 pb-16 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in"></section>
+
+        <section id="ratesView" class="hidden pb-16 animate-fade-in">
+            <div class="bento-card overflow-hidden">
+                <div id="ratesFilter" class="rate-filter-bar no-scrollbar border-b border-slate-100 bg-slate-50/70 p-4"></div>
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="w-full min-w-[640px] text-left">
+                        <thead class="border-b border-slate-200 bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-5 text-xs font-extrabold uppercase tracking-widest text-slate-400">Store</th>
+                                <th class="px-6 py-5 text-xs font-extrabold uppercase tracking-widest text-slate-400">Category</th>
+                                <th class="px-6 py-5 text-xs font-extrabold uppercase tracking-widest text-slate-400">Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ratesTable" class="text-sm font-bold text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="helpView" class="hidden mx-auto max-w-xl pb-16 animate-fade-in">
+            <div class="bento-card p-6 text-center sm:p-8">
+                <h3 class="text-2xl font-black text-slate-900">Support</h3>
+                <p class="mt-2 text-sm font-medium text-slate-600">Get help with claims, rates, and affiliate links.</p>
+                <div class="mt-6 grid gap-3">
+                    <a href="https://t.me/gauravyaduvanshi0" target="_blank" rel="noopener noreferrer" class="btn-primary py-4 text-xs">💬 Join Telegram Support</a>
+                    <a href="mailto:gauravtechxofficial@gmail.com" class="btn-secondary py-4 text-xs">📩 Contact Support</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-slate-200 py-10 text-center">
+            <div class="flex flex-col items-center gap-4">
+                <a href="terms.html" class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 underline transition hover:text-blue-600">Terms & Conditions</a>
+                <p class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
+                    Designed & Developed with <span class="text-red-500">❤️</span> by <span class="text-slate-900">Gaurav Yaduvanshi</span>
+                </p>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-slate-300">© 2026 CashVantage. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>

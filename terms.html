@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CashVantage terms and conditions for cashback eligibility, claims, tracking, and referral rewards.">
+    <meta name="theme-color" content="#2563EB" id="themeColorMeta">
+    <title>Terms & Conditions | CashVantage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function () {
+            var savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem("cashvantage-theme");
+            } catch (error) {}
+            var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = savedTheme || (systemDark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-slate-900 antialiased">
+    <nav class="glass-nav sticky top-0 z-50 mx-3 mt-3 rounded-full px-4 py-3 sm:mx-4 sm:px-6">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+            <a href="index.html" class="flex min-w-0 items-center gap-3">
+                <img src="logo.png" alt="CashVantage" class="h-9 w-auto shrink-0 object-contain sm:h-11">
+                <span class="hidden truncate text-xl font-black tracking-tight text-slate-900 sm:inline md:text-2xl">Cash<span class="text-blue-600">Vantage</span></span>
+            </a>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle__text">Dark</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-4xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+        <section class="bento-card p-6 sm:p-10">
+            <h1 class="text-3xl font-black tracking-tight sm:text-5xl">Terms & Conditions</h1>
+            <p class="mt-2 text-sm font-semibold text-emerald-600">Transparent cashback system • Verified deals • Secure platform</p>
+            <p class="mt-4 text-xs text-slate-400">Last updated: 2026</p>
+
+            <div class="mt-8 space-y-6 text-sm font-medium leading-7 text-slate-600">
+                <p><strong class="text-slate-950">1. Cashback Eligibility:</strong> Cashback is valid only when users purchase through a generated affiliate link. Orders placed directly without using our link will not be eligible.</p>
+                <p><strong class="text-slate-950">2. Claim Submission:</strong> Cashback claims must be submitted only after the product is delivered. Incomplete or incorrect details may lead to rejection.</p>
+                <p><strong class="text-slate-950">3. Tracking & Verification:</strong> Cashback tracking depends on third-party retailers and may take <strong>30-60 days</strong> for verification.</p>
+                <p><strong class="text-slate-950">4. Returns & Cancellations:</strong> Cashback will be cancelled if the order is returned, cancelled, refunded, or exchanged.</p>
+                <p><strong class="text-slate-950">5. Referral Program:</strong> Referral rewards are credited only when the referred user successfully completes a valid cashback transaction.</p>
+                <p><strong class="text-slate-950">6. Fraud & Misuse:</strong> Any attempt to misuse the platform will result in permanent account suspension.</p>
+                <p><strong class="text-slate-950">7. Final Decision:</strong> CashVantage reserves the right to approve or reject any cashback claim based on retailer confirmation.</p>
+                <p><strong class="text-slate-950">8. Third-Party Disclaimer:</strong> CashVantage is not responsible for product quality, delivery delays, or issues related to third-party sellers or marketplaces.</p>
+                <p><strong class="text-slate-950">9. Changes to Terms:</strong> We may update these terms at any time without prior notice. Continued use of the platform means acceptance of updated terms.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
