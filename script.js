@@ -79,6 +79,7 @@ async function generateEarnKaroLink(productUrl) {
 async function generateAffiliateLink() {
     if (!els.productInput || !els.inputSection || !els.outputBox) return;
     const input = els.productInput.value.trim();
+    const productUrl = extractFirstValidUrl(input);
     const generateBtn = document.querySelector("#inputSection button");
 
     if (!input) {
@@ -86,8 +87,8 @@ async function generateAffiliateLink() {
         return;
     }
 
-    if (!input.startsWith("http")) {
-        showToast("Paste a valid product URL", "error");
+    if (!productUrl) {
+        showToast("No valid product URL found in pasted text", "error");
         return;
     }
 
@@ -96,7 +97,7 @@ async function generateAffiliateLink() {
     try {
         showInlineMessage("Generating affiliate link...");
 
-        const finalLink = await generateEarnKaroLink(input);
+        const finalLink = await generateEarnKaroLink(productUrl);
 
         state.finalLink = finalLink;
 
@@ -395,6 +396,34 @@ function parseHttpUrl(value) {
     } catch {
         return null;
     }
+}
+
+function extractFirstValidUrl(value) {
+    const text = String(value || "").trim();
+    if (!text) return "";
+
+    const urlPattern = /(?:https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(?:com|in|co|net|org|shop|store|app|io|me|ly|to|cc))(?:[^\s<>"'`]*)/gi;
+    const matches = text.match(urlPattern) || [];
+
+    for (const match of matches) {
+        const normalizedUrl = normalizeDetectedUrl(match);
+        if (parseHttpUrl(normalizedUrl)) return normalizedUrl;
+    }
+
+    return "";
+}
+
+function normalizeDetectedUrl(value) {
+    let url = String(value || "").trim();
+    url = url.replace(/^[([{<]+/, "").replace(/[)\]},.!?;:]+$/g, "");
+
+    while ((url.match(/\(/g) || []).length < (url.match(/\)/g) || []).length) {
+        url = url.slice(0, -1);
+    }
+
+    if (/^www\./i.test(url)) return `https://${url}`;
+    if (!/^https?:\/\//i.test(url)) return `https://${url}`;
+    return url;
 }
 
 function hasNumber(value) {
